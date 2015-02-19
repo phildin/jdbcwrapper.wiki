@@ -73,7 +73,7 @@ public AddressDao {
 }
 ----
 
-The mapping between ResultSet and Address is handled by the following class. The example below also handles the opposite mapping, from Address to a set of JDBC 
+The mapping between ResultSet and Address is handled by the following class. 
 
 .AddressMapper .java
 [source,java]
@@ -91,6 +91,25 @@ class AddressMapper implements JdbcToEntityMapper<Address> {
         return address;
     }
 }
+----
+
+A single result can be obtained in a very similar manner. This time, a parameter is required. JdbcWrapper takes care of binding the parameter. 
+
+[source,java]
+----
+    public Address get(Long id) throws DaoException, NoSuchEntityDaoException {
+        try {
+            JdbcParameterSet params = new JdbcParameterSet();
+            params.add("id", id);
+
+            Address address = getJdbcTemplate().querySingleResult("SELECT * FROM address WHERE id = :id", params, addressMapper);
+            return address;
+        } catch (JdbcException jdx) {
+            throw new DaoException(("Failed to get address " + id), jdx);
+        } catch (NoSuchEntityException nx) {
+            throw new NoSuchEntityDaoException("Failed to get address " + id);
+        }
+    }
 ----
 
 
