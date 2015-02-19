@@ -115,8 +115,14 @@ public Address get(Long id) throws DaoException, NoSuchEntityDaoException {
 ----
 
 In general, querySingleResult takes the following arguments
-. The SQL query to execute
-. A set of parameters
-. A mapper class, which takes a ResultSet and returns an instance of type T
+* The SQL query to execute
+* A set of parameters
+* A mapper class, which takes a ResultSet and returns an instance of type T
 
+The following example fetches a count, this time using a Java 8 lambda expression for the mapper
+
+[source,java]
+----
+return jdbcTemplate().querySingleResult("SELECT count(*) FROM address", (ResultSet rs) -> rs.getLong(1));
+----
 
