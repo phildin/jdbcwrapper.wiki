@@ -97,19 +97,21 @@ A single result can be obtained in a very similar manner. This time, a parameter
 
 [source,java]
 ----
-    public Address get(Long id) throws DaoException, NoSuchEntityDaoException {
-        try {
-            JdbcParameterSet params = new JdbcParameterSet();
-            params.add("id", id);
+public Address get(Long id) throws DaoException, NoSuchEntityDaoException {
+    try {
+        String sql = "SELECT * FROM address WHERE id = :id";
 
-            Address address = getJdbcTemplate().querySingleResult("SELECT * FROM address WHERE id = :id", params, addressMapper);
-            return address;
-        } catch (JdbcException jdx) {
-            throw new DaoException(("Failed to get address " + id), jdx);
-        } catch (NoSuchEntityException nx) {
-            throw new NoSuchEntityDaoException("Failed to get address " + id);
-        }
+        JdbcParameterSet params = new JdbcParameterSet();
+        params.add("id", id);
+        
+        Address address = tdbcTemplate.querySingleResult(sql, params, addressMapper);
+        return address;
+    } catch (JdbcException jdx) {
+        throw new DaoException(("Failed to get address " + id), jdx);
+    } catch (NoSuchEntityException nx) {
+        throw new NoSuchEntityDaoException("Failed to get address " + id);
     }
+}
 ----
 
 
