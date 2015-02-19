@@ -104,7 +104,7 @@ public Address get(Long id) throws DaoException, NoSuchEntityDaoException {
         JdbcParameterSet params = new JdbcParameterSet();
         params.add("id", id);
         
-        Address address = tdbcTemplate.querySingleResult(sql, params, addressMapper);
+        Address address = jdbcTemplate.querySingleResult(sql, params, addressMapper);
         return address;
     } catch (JdbcException jdx) {
         throw new DaoException(("Failed to get address " + id), jdx);
@@ -113,5 +113,10 @@ public Address get(Long id) throws DaoException, NoSuchEntityDaoException {
     }
 }
 ----
+
+In general, querySingleResult takes the following arguments
+. The SQL query to execute
+. A set of parameters
+. A mapper class, which takes a ResultSet and returns an instance of type T
 
 
