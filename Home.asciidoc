@@ -64,10 +64,8 @@ public AddressDao {
 
     public List<Address> getAddresses() throws DaoException {
         try {
-
             List<Address> addresses = jdbcTemplate.queryResultList("SELECT * FROM address", addressMapper);
             return addresses;
-
         } catch (JdbcException jdx) {
             throw new DaoException(jdx);
         }
@@ -75,5 +73,23 @@ public AddressDao {
 }
 ----
 
+The mapping between ResultSet and Address is handled by the following class. The example below also handles the opposite mapping, from Address to a set of JDBC 
+
+.AddressMapper .java
+[source,java]
+class AddressMapper implements JdbcToEntityMapper<Address> {
+
+    @Override
+    public Address mapRow(ResultSet rs) throws SQLException {
+        Address address = new Address();
+        address.setId(rs.getLong("ID"));
+        address.setStreet1(rs.getString("STREET1"));
+        address.setStreet1(rs.getString("STREET2"));
+        address.setState(rs.getString("STATE"));
+        address.setZipcode(rs.getString("ZIPCODE"));
+        return address;
+    }
+}
+----
 
 
