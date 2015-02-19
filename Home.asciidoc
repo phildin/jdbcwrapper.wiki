@@ -3,7 +3,7 @@ The purpose of JdbcWrapper is to provide a way to remove the boiler plate code t
 .AddressDao.java
 [source,java]
 ----
-public List<Address> getAddresses() throws SqlException {
+public List<Address> getAddresses() throws DaoException {
 
     List<Address> addresses = new ArrayList<>();
 
@@ -26,8 +26,9 @@ public List<Address> getAddresses() throws SqlException {
             addresses.add(address);
         }
     } catch (SqlException sqx) {
-       throw(sqx);
+       throw new DaoException(sqx);
     } finally {
+
         try {
             if (rs != null) {
                 rs.close();
