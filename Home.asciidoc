@@ -73,7 +73,7 @@ public AddressDao {
 }
 ----
 
-The mapping between ResultSet and Address is handled by the following class. 
+The mapping between ResultSet and Address is handled by a class that implements JdbcToEntityMapper<Address>.
 
 .AddressMapper .java
 [source,java]
@@ -128,7 +128,7 @@ long count = jdbcTemplate().querySingleResult("SELECT count(*) FROM address", (R
 
 Finally, it's also possible to using the reverse mapping, that is, from entity to a JdbcParameterSet. This can be used to automatically bind the fields in an instance to place holders in a query. 
 
-The usage is as follows:
+A typical usage is as follows:
 
 .AddressDao.java
 [source,java]
@@ -166,3 +166,33 @@ public AddressDao {
     }
 ----
 
+In the above case, addressMapper implements EntityToJdbcMapper<Adress>. A reasonable approach is to have the same class implement both EntityToJdbcMapper<Adress> and JdbcToEntityMapper<Adress> as follows:
+
+.AddressMapper .java
+[source,java]
+----
+class AddressMapper implements RowMapper<Address>, EntityMapper<Address> {
+
+    public Address mapRow(ResultSet rs) throws SQLException {
+        Address address = new Address();
+        address.setId(rs.getLong("ID"));
+        address.setStreet1(rs.getString("STREET1"));
+        address.setStreet1(rs.getString("STREET2"));
+        address.setState(rs.getString("STATE"));
+        address.setZipcode(rs.getString("ZIPCODE"));
+        return address;
+    }
+
+    public JdbcParameterSet getParameterSet(Address address) {
+        JdbcParameterSet parameters = new JdbcParameterSet();
+        parameters.add("ID", address.getId());
+        parameters.add("STREET1", address.getStreet1());
+        parameters.add("STREET2", address.getStreet2());
+        parameters.add("STATE", address.getState());
+        parameters.add("ZIPCODE", address.getZipcode());
+
+        return parameters;
+    }
+
+}
+----
