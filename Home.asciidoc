@@ -3,48 +3,56 @@ The purpose of JdbcWrapper is to provide a way to remove the boiler plate code t
 .AddressDao.java
 [source,java]
 ----
-public List<Address> getAddresses() throws DaoException {
+public AddressDao {
+    private final DataSourcedataSource;
 
-    List<Address> addresses = new ArrayList<>();
-
-    Connection conn = dataSource.getConnection();
-
-    String sql = "SELECT * from address";
-
-    PreparedStatement ps = null;
-    ResultSet rs = null;
-
-    try {
-        conn.prepareStatement(sql);
-        rs = ps.executeQuery();
-
-        if (rs.next()) {
-            Address address = new Address();
-            address.setId(rs.getLong("id"));
-            address.setStreet(rs.getString("street"));
-            ...
-            addresses.add(address);
-        }
-    } catch (SqlException sqx) {
-       throw new DaoException(sqx);
-    } finally {
-
-        try {
-            if (rs != null) {
-                rs.close();
-            }
-        } catch (SqlException sqx) {
-        }
-
-        try {
-            if (ps != null) {
-                ps.close();
-            }
-        } catch (SqlException sqx) {
-        }
+    public AddressDao(DataSource ds) {
+        this.dataSource= ds;
     }
+
+    public List<Address> getAddresses() throws DaoException {
+
+        List<Address> addresses = new ArrayList<>();
+
+        Connection conn = dataSource.getConnection();
+
+        String sql = "SELECT * from address";
+
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+
+        try {
+            conn.prepareStatement(sql);
+            rs = ps.executeQuery();
+
+            if (rs.next()) {
+                Address address = new Address();
+                address.setId(rs.getLong("id"));
+                address.setStreet(rs.getString("street"));
+                ...
+                addresses.add(address);
+            }
+        } catch (SqlException sqx) {
+           throw new DaoException(sqx);
+        } finally {
+
+            try {
+                if (rs != null) {
+                    rs.close();
+                }
+            } catch (SqlException sqx) {
+            }
+
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SqlException sqx) {
+            }
+        }
  
-    return addresses;   
+        return addresses;   
+    }
 }
 ----
 
