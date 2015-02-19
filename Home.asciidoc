@@ -77,6 +77,7 @@ The mapping between ResultSet and Address is handled by the following class. The
 
 .AddressMapper .java
 [source,java]
+----
 class AddressMapper implements JdbcToEntityMapper<Address> {
 
     @Override
