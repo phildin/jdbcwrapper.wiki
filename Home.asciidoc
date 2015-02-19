@@ -1,6 +1,8 @@
 The purpose of JdbcWrapper is to provide a way to remove the boiler plate code that typically accompanies JDBC related operations. To take an example, consider the following:
 
-
+.fred.java
+[source,java]
+----
 public List<Address> getAddresses() throws SqlException {
     List<Address> addresses = new ArrayList<>();
 
@@ -43,6 +45,8 @@ public List<Address> getAddresses() throws SqlException {
 }
 
 }
+----
+
 
 
 
