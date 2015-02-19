@@ -48,6 +48,24 @@ public List<Address> getAddresses() throws DaoException {
 }
 ----
 
+The pattern above is typicaly repeated many times over with the only variants being the text of the query being executed and the mapping between ResultSet and object. JdbcWrapper allows you to specify only those elements and takes care of the boilerplate. 
+
+A revised version of the above is shown below:
+
+.AddressDao.java
+[source,java]
+----
+    public List<Address> getAddresses() throws DaoException {
+        try {
+
+            List<Address> addresses = getJdbcTemplate().queryResultList("SELECT * FROM address", addressMapper);
+            return addresses;
+
+        } catch (JdbcException jdx) {
+            throw new DaoException(jdx);
+        }
+    }
+----
 
 
 
