@@ -55,16 +55,24 @@ A revised version of the above is shown below:
 .AddressDao.java
 [source,java]
 ----
+public AddressDao {
+    private final JdbcTemplate jdbcTemplate;
+
+    public AddressDao(DataSource ds) {
+        this.jdbcTemplate = new JdbcTemplate(ds);
+    }
+
     public List<Address> getAddresses() throws DaoException {
         try {
 
-            List<Address> addresses = getJdbcTemplate().queryResultList("SELECT * FROM address", addressMapper);
+            List<Address> addresses = jdbcTemplate.queryResultList("SELECT * FROM address", addressMapper);
             return addresses;
 
         } catch (JdbcException jdx) {
             throw new DaoException(jdx);
         }
     }
+}
 ----
 
 
