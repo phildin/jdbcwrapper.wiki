@@ -123,6 +123,46 @@ The following example fetches a count, this time using a Java 8 lambda expressio
 
 [source,java]
 ----
-return jdbcTemplate().querySingleResult("SELECT count(*) FROM address", (ResultSet rs) -> rs.getLong(1));
+long count = jdbcTemplate().querySingleResult("SELECT count(*) FROM address", (ResultSet rs) -> rs.getLong(1));
+----
+
+Finally, it's also possible to using the reverse mapping, that is, from entity to a JdbcParameterSet. This can be used to automatically bind the fields in an instance to place holders in a query. 
+
+The usage is as follows:
+
+.AddressDao.java
+[source,java]
+----
+public AddressDao {
+
+    ...
+
+    public long create(Address address) throws DaoException {
+
+        String sql = "INSERT INTO address (STREET1, STREET2, STATE, ZIPCODE) ";
+        sql += " VALUES (:STREET1, :STREET2, :STATE, :ZIPCODE) ";
+
+        try {
+            return jdbcTemplate().executeInsert(sql, addressMapper.getParameterSet(address));
+        } catch (JdbcException jdx) {
+            throw new DaoException("Failed to insert address", jdx);
+        }
+    }
+
+    public int update(Address address) throws DaoException, NoSuchEntityDaoException {
+
+        String sql = "UPDATE address SET ";
+        sql += "STREET1 = :STREET1, ";
+        sql += "STREET2 = :STREET2, ";
+        sql += "STATE = :STATE, ";
+        sql += "ZIPCODE = :ZIPCODE ";
+        sql += "WHERE ID = :ID ";
+
+        try {
+            return jdbcTemplate().executeUpdate(sql, addressMapper.getParameterSet(address));
+        } catch (JdbcException jdx) {
+            throw new DaoException("Failed to update address", jdx);
+        }
+    }
 ----
 
