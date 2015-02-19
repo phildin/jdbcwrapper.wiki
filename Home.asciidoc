@@ -1,9 +1,10 @@
 The purpose of JdbcWrapper is to provide a way to remove the boiler plate code that typically accompanies JDBC related operations. To take an example, consider the following:
 
-.fred.java
+.AddressDao.java
 [source,java]
 ----
 public List<Address> getAddresses() throws SqlException {
+
     List<Address> addresses = new ArrayList<>();
 
     Connection conn = dataSource.getConnection();
@@ -22,6 +23,7 @@ public List<Address> getAddresses() throws SqlException {
             address.setId(rs.getLong("id"));
             address.setStreet(rs.getString("street"));
             ...
+            addresses.add(address);
         }
     } catch (SqlException sqx) {
        throw(sqx);
@@ -42,8 +44,6 @@ public List<Address> getAddresses() throws SqlException {
     }
  
     return addresses;   
-}
-
 }
 ----
 
