@@ -107,10 +107,10 @@ A single result can be obtained in a very similar manner. This time, a parameter
 ----
 public Address get(Long id) throws DaoException, NoSuchEntityDaoException {
     try {
-        String sql = "SELECT * FROM address WHERE id = :id";
+        String sql = "SELECT * FROM address WHERE id = :ID";
 
         JdbcParameterSet params = new JdbcParameterSet();
-        params.add("id", id);
+        params.add("ID", id);
         
         Address address = jdbcTemplate.querySingleResult(sql, params, addressMapper);
         return address;
